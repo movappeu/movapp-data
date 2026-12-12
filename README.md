@@ -83,6 +83,49 @@ npm run build:alphabet
 
 ## Using the data
 
+### Publish the data on GitHub Pages
+
+Keep the public URL `https://data.movapp.eu/`. Applications and JSON files use this URL.
+Publish the contents of `data/` at the site root. For example, `data/team.v1.json` must be
+available at `https://data.movapp.eu/team.v1.json`.
+
+Use Node.js 24 to build and check the site. These commands do not need API keys or an install step.
+
+```bash
+npm run build:pages
+npm run test:pages
+```
+
+The build copies the files to `dist/pages/` and adds an `index.html` file to each directory.
+The test checks the file contents, directory links and asset paths in the JSON files.
+The **Publish Movapp data** workflow runs these checks on pull requests. It deploys the site
+on pushes to `main` and on manual runs from `main`.
+
+#### Switch hosts
+
+1. Keep Vercel active. Save the current DNS records for `data.movapp.eu` for rollback.
+   Check monthly traffic against the [GitHub Pages limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits).
+2. In **Settings → Pages**, select **GitHub Actions** as the source. Run **Publish Movapp data**
+   from `main`. Leave the custom domain field empty for this test.
+3. Use the same commit for the local build and the deployment. Check the preview before you change DNS.
+   The test compares sample JSON and image files, checks cross-origin access and requests part of an MP3.
+   It rejects redirects. Absolute URLs in the preview JSON still point to production.
+
+   ```bash
+   npm run test:pages -- https://movappeu.github.io/movapp-data/
+   ```
+
+4. Plan for HTTPS before you switch traffic. GitHub may need time to issue the certificate after
+   the DNS change. If uninterrupted HTTPS is required, keep Vercel in service until you have a
+   proxy with a valid certificate for `data.movapp.eu` that can switch between both hosts.
+5. For a direct switch, set the [Pages custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+   to `data.movapp.eu` in **Settings → Pages**. Replace the DNS records for this subdomain with
+   a CNAME to `movappeu.github.io`. Enable **Enforce HTTPS** when available.
+6. After DNS points to Pages, run `npm run test:pages -- https://data.movapp.eu/`.
+   Check the root and story listings, audio playback and cache freshness in the applications.
+   If a check fails, restore the saved DNS records. Keep Vercel active until the checks pass
+   and the old DNS records expire.
+
 ### Release strategy of `team.json`
 
 -   If you change the file structure (breaking changes), you must release a new version of `team.json`,example: `team.vX.json`.
