@@ -4,6 +4,8 @@
   "description": "Movapp DATA tools",
   "type": "module",
   "scripts": {
+    "build:pages": "node scripts/build-pages.mjs",
+    "test:pages": "node scripts/test-pages.mjs",
     "build:dictionary": "node dist/buildDictionary.js",
     "build:alphabet": "node dist/buildAlphabet.js",
     "watch": "tsc --watch",
