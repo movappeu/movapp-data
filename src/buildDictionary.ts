@@ -2,6 +2,7 @@ import { resolve } from 'node:path'
 import fs from 'node:fs'
 import log from 'log-beautify'
 import { buildCategories } from './dictionary/buildCategories.js'
+import { categoryPhrases } from './dictionary/categoryPhrases.js'
 import { buildPhrases } from './dictionary/buildPhrases.js'
 import { saveJSON } from './utils/saveToJSON.js'
 import { GenerateTranscription } from './translationPipes/GenerateTranscription.js'
@@ -63,17 +64,8 @@ for (const language of languages) {
         continue
     }
 
-    // In some languages phrases can be skipped, so we need to remove them from categories by id (airtable will
-    // return all phrases in the category).
     for (const category of categoriesInLanguage) {
-        const translatedPhrases = []
-        for (const phrase of category.phrases) {
-            if (typeof phrasesInLanguage[phrase] !== 'undefined') {
-                translatedPhrases.push(phrase)
-            }
-        }
-
-        category.phrases = translatedPhrases
+        category.phrases = categoryPhrases(language, category, phrasesInLanguage)
     }
 
     const data = {
