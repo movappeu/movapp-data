@@ -1,10 +1,18 @@
 # Data files for movapp.cz applications
 
-> [cesko-digital/movapp](https://github.com/cesko-digital/movapp)
-> / [cesko-digital/movapp-apple](https://github.com/cesko-digital/movapp-apple)
+> [movappeu/movapp](https://github.com/movappeu/movapp)
+> / [movappeu/movapp-apple](https://github.com/movappeu/movapp-apple)
 
 Source is under MIT license. Texts, images and audio files are
 under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.cs) license.
+
+## Project history and maintenance
+
+Volunteers from [Česko.Digital](https://cesko.digital/) created Movapp in spring 2022 in response to Russia’s invasion of Ukraine. Česko.Digital supported the project until the nonprofit’s closure at the end of 2026. The repositories moved to the Movapp GitHub organization.
+
+Movapp is in maintenance mode. [RedTag.studio](https://redtag.studio/) maintains the project and pays for the domains. [GitHub Pages](https://pages.github.com/) hosts the websites. [Email.cz](https://email.cz/) provides free email hosting.
+
+[Project overview](https://github.com/movappeu) · [Send feedback](https://github.com/movappeu/movapp/issues/new?template=feedback.yml) · [pryvit@movapp.cz](mailto:pryvit@movapp.cz)
 
 ## Why?
 
@@ -76,9 +84,9 @@ npm run build:alphabet
 
 #### Using Github actions
 
-[![Build from AirTable](https://github.com/cesko-digital/movapp-data/actions/workflows/airtable.yml/badge.svg?branch=main)](https://github.com/cesko-digital/movapp-data/actions/workflows/airtable.yml)
+[![Build from AirTable](https://github.com/movappeu/movapp-data/actions/workflows/airtable.yml/badge.svg?branch=main)](https://github.com/movappeu/movapp-data/actions/workflows/airtable.yml)
 
-1. Go to [Actions / Build from AirTable](https://github.com/cesko-digital/movapp-data/actions/workflows/airtable.yml)
+1. Go to [Actions / Build from AirTable](https://github.com/movappeu/movapp-data/actions/workflows/airtable.yml)
 2. Pres `Run workflow` on the right side above "workflow runs table" button and select `main` branch and `Run workflow`
 
 ## Using the data
